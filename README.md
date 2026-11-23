@@ -158,4 +158,8 @@ Architecture and costs: [docs/architecture.md](docs/architecture.md).
 
 ## November additions
 
-Queries may now evaluate `RAND()`, `UUID()`, `STRUUID()` and zero-argument `BNODE()`. Library callers can supply `entropy` as a function returning a fresh 64-bit word. The Native CLI uses platform entropy when available. UUID functions output version-4 identifiers and reject repeated identifiers within an execution. Blank nodes allocated during one execution are distinct from one another and from the active dataset's blank nodes. REGEX and REPLACE accept bounded counted repetition on single atoms. `BNODE(string)` and `SERVICE` remain compatibility milestones.
+Queries may now evaluate `RAND()`, `UUID()`, `STRUUID()`, `BNODE()` and `BNODE(string)`. Library callers can supply `entropy` as a function returning a fresh 64-bit word. The Native CLI uses platform entropy when available. UUID functions output version-4 identifiers and reject repeated identifiers within an execution. Blank nodes allocated during one execution are distinct from one another and from the active dataset's blank nodes. REGEX and REPLACE accept bounded counted repetition on single atoms. The selected W3C Query Evaluation suite now passes all 236 cases. Query-side `SERVICE` remains a compatibility milestone.
+
+## 本期交付复核
+
+字符串 BNODE 在同一解内重用同标签空白节点，重复解仍各自分配。四个后端各通过 96 项测试，八个示例、固定 W3C 清单的 236 项求值和 RDFLib 的 15 项对照均通过。完整 SPARQL 1.1 Query 范围继续按 [兼容性文档](docs/QUERY_COMPATIBILITY.md) 跟踪。

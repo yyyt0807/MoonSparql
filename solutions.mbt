@@ -186,7 +186,7 @@ fn build_solutions(
   for item in input {
     let row = item.row
     let projected = Binding::empty()
-    let source = row.copy()
+    let source = row.copy(same_solution=true)
     if q.all {
       for name in variables {
         budget.tick()

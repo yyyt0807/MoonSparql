@@ -1,6 +1,1 @@
-{
-  "functions/bnode01": {
-    "kind": "unsupported",
-    "reason": "labeled BNODE requires per-solution allocation"
-  }
-}
+{}

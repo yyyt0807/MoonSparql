@@ -200,12 +200,12 @@ fn evaluate_group(
         }
         let output = []
         for row in rows {
-          let next = row.copy()
-          if next.get(name) is Some(_) {
+          if row.get(name) is Some(_) {
             raise Evaluation("BIND variable already in scope")
           }
-          if expression.maybe({ row, budget, group: None, active, })
-            is Some(value) {
+          let term = expression.maybe({ row, budget, group: None, active, })
+          let next = row.copy(same_solution=true)
+          if term is Some(value) {
             next.values[name] = value
           }
           output.push(next)

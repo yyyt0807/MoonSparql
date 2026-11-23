@@ -85,16 +85,24 @@ priv struct Query {
 ///|
 pub struct Binding {
   priv values : Map[String, Term]
+  priv mut blank_scope : Map[String, Term]?
 }
 
 ///|
 fn Binding::empty() -> Binding {
-  { values: Map([]), }
+  { values: Map([]), blank_scope: None, }
 }
 
 ///|
-fn Binding::copy(self : Binding) -> Binding {
-  { values: self.values.copy(), }
+fn Binding::copy(self : Binding, same_solution~ : Bool = false) -> Binding {
+  {
+    values: self.values.copy(),
+    blank_scope: if same_solution {
+      self.blank_scope
+    } else {
+      None
+    },
+  }
 }
 
 ///|

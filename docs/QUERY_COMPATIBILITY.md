@@ -16,14 +16,14 @@ SPARQL leaves the description policy to the query service. MoonSparql walks the 
 
 ## Development expression support
 
-Zero-argument BNODE allocates a fresh blank node. RAND, UUID and STRUUID consume caller-provided entropy. The Native CLI supplies platform entropy. The pinned W3C run passes 235 of 236 cases. The remaining case exercises `BNODE(string)`.
+Zero-argument BNODE allocates a fresh blank node. BNODE with a string reuses the same node within one solution and allocates separate nodes for other solutions, including duplicate rows. RAND, UUID and STRUUID use host entropy, and NOW uses one timestamp per execution. The Native CLI supplies platform entropy. All 236 evaluations in the pinned W3C manifest selection and all 15 RDFLib comparisons pass.
 
 ## Work outstanding on the full compatibility target
 
 | Status | Work |
 | --- | --- |
 | Partially implemented | Extend regex flags and XPath pattern semantics, datatype conversions and numeric promotion. Close grammar, scope and evaluation differences identified by standard test manifests. |
-| Pending implementation | Labeled BNODE allocation, explicit blank-node labels in query patterns, and query-side SERVICE including variable endpoints and SERVICE SILENT. |
+| Pending implementation | Explicit blank-node labels in query patterns, and query-side SERVICE including variable endpoints and SERVICE SILENT. |
 | Pending verification | Cover the remaining applicable positive and negative syntax and evaluation manifests, including the federation tests relevant to SERVICE. Document implementation-defined semantics. |
 
 The current milestone delivers the three additions above and retains existing RDF query, snapshot and result-difference APIs. Full conformance remains a project target and requires the remaining implementation and verification.

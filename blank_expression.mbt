@@ -18,3 +18,33 @@ fn Budget::fresh_query_blank(
     raise Resource("query blank node labels")
   }
 }
+
+///|
+fn EvalContext::query_blank(
+  self : EvalContext,
+  args : Array[Expr],
+) -> Term raise QueryError {
+  if args.is_empty() {
+    return self.budget.fresh_query_blank(self.active.data)
+  }
+  let label = args[0].eval(self)
+  if label.kind != LiteralKind ||
+    label.language is Some(_) ||
+    label.datatype != xsd_namespace() + "string" {
+    raise Evaluation("BNODE requires a simple or xsd:string literal")
+  }
+  let labels = match self.row.blank_scope {
+    Some(labels) => labels
+    None => {
+      let labels = Map([])
+      self.row.blank_scope = Some(labels)
+      labels
+    }
+  }
+  if labels.get(label.lexical) is Some(node) {
+    return node
+  }
+  let node = self.budget.fresh_query_blank(self.active.data)
+  labels[label.lexical] = node
+  node
+}

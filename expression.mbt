@@ -272,7 +272,7 @@ fn evaluate_call(
     "RAND" => return ctx.budget.random_term()
     "UUID" => return ctx.budget.uuid_term()
     "STRUUID" => return ctx.budget.struuid_term()
-    "BNODE" => return ctx.budget.fresh_query_blank(ctx.active.data)
+    "BNODE" => return ctx.query_blank(args)
     _ => ()
   }
   if name == "BOUND" {

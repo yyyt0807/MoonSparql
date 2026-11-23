@@ -74,9 +74,7 @@ fn Parser::function_call(self : Parser, name : String) -> Expr raise QueryError 
     if name == "BNODE" && arguments.length() > 1 {
       raise Syntax(self.position(), "BNODE takes at most one argument")
     }
-    if name == "BNODE" && arguments.length() == 1 {
-      raise Unsupported(self.position(), "labeled BNODE")
-    }
+
     if hash_function(name) && arguments.length() != 1 {
       raise Syntax(self.position(), name + " requires one argument")
     }
