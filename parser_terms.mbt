@@ -9,6 +9,9 @@ priv struct Parser {
   mut base_uri : String?
   mut anonymous_nodes : Int32
   mut iri_units : Int32
+  mut next_blank_pattern : Int32
+  mut blank_pattern : Int32?
+  blank_labels : Map[String, (Int32, String)]
 }
 
 ///|
@@ -34,6 +37,9 @@ fn Parser::new(
     base_uri,
     anonymous_nodes: 0,
     iri_units: 0,
+    next_blank_pattern: 0,
+    blank_pattern: None,
+    blank_labels: Map([]),
   }
 }
 

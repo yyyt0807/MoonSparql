@@ -105,9 +105,11 @@ profile. Query-side collection syntax is independent of RDF loading. Application
 with other RDF readers can pass validated terms and quads to the library.
 Input character and token budgets are independent of the quad budget.
 
+Current source supports `BNODE()` and `BNODE(string)`, including per-solution label scope. These additions follow the published 0.3.0 baseline; see [compatibility status](QUERY_COMPATIBILITY.md).
+
 ## Unsupported syntax
 
-Unsupported query forms and functions include SERVICE, UPDATE, explicit `_:` labels in query patterns, BNODE(string), unlisted casts and user-defined functions.
+Unsupported query forms and functions include SERVICE, UPDATE, unlisted casts and user-defined functions.
 EXISTS with a BIND target that is already correlated is rejected. Subqueries
 cannot declare their own dataset. Correlation to a nested SELECT matches its
 projected variables after the subquery executes.
@@ -161,3 +163,5 @@ python scripts/check_w3c.py _build/native/debug/build/cmd/main/main.exe --fetch
 
 The checkout and per-case results go under `_build`. The fixtures remain in
 the W3C checkout under its upstream license.
+
+Query blank-node labels are supported in graph patterns. Labels share one hidden variable within a basic graph pattern and cannot be reused across basic graph patterns in the same query. FILTER preserves the surrounding basic graph pattern. Hidden variables are excluded from SELECT * results. Template labels keep their separate construction role.

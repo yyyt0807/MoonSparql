@@ -86,6 +86,43 @@ fn Parser::graph_node(
   self : Parser,
   output : Array[Pattern],
 ) -> Slot raise QueryError {
+  if !self.template_mode &&
+    self.current() is Word(word) &&
+    word.has_prefix("_:") {
+    let position = self.position()
+    let label = word[2:].to_owned()
+    let chars = label.to_array()
+    if chars.is_empty() ||
+      chars[0] == '-' ||
+      chars[0] == '.' ||
+      label.contains(":") {
+      raise Syntax(position, "invalid blank node label")
+    }
+    let scope = match self.blank_pattern {
+      Some(scope) => scope
+      None =>
+        raise Syntax(position, "blank node label outside a basic graph pattern")
+    }
+    ignore(self.advance())
+    match self.blank_labels.get(label) {
+      Some((previous, variable)) => {
+        if previous != scope {
+          raise Syntax(
+            position, "blank node label reused across basic graph patterns",
+          )
+        }
+        return Variable(variable)
+      }
+      None => {
+        let node = self.anonymous_node()
+        match node {
+          Variable(variable) => self.blank_labels[label] = (scope, variable)
+          _ => raise Syntax(position, "expected query blank node")
+        }
+        return node
+      }
+    }
+  }
   if self.sym("[") {
     self.enter()
     let node = self.anonymous_node()
@@ -176,6 +213,7 @@ fn Parser::group(self : Parser) -> Group raise QueryError {
     return { patterns: [Subselect(query)], }
   }
   let patterns = []
+  let mut blank_scope : Int32? = None
   while !self.sym("}") {
     let pat = if self.word("OPTIONAL") {
       Optional(self.group())
@@ -218,6 +256,11 @@ fn Parser::group(self : Parser) -> Group raise QueryError {
           raise Unsupported(self.position(), w)
         _ => ()
       }
+      if blank_scope is None {
+        blank_scope = Some(self.next_blank_pattern)
+        self.next_blank_pattern += 1
+      }
+      self.blank_pattern = blank_scope
       let triples = self.triples()
       patterns.append(triples)
       if self.sym(".") {
@@ -227,6 +270,9 @@ fn Parser::group(self : Parser) -> Group raise QueryError {
         raise Syntax(self.position(), "expected triple separator")
       }
       continue
+    }
+    if !(pat is Filter(_)) {
+      blank_scope = None
     }
     patterns.push(pat)
     ignore(self.sym("."))

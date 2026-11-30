@@ -37,6 +37,10 @@ queries = [
     'SELECT (STRLEN("α🙂") AS ?n) WHERE {}',
     'SELECT (IF(true,1,1/0) AS ?n) WHERE {}',
     'ASK WHERE {<urn:e:a> <urn:e:depends>+ <urn:e:c>}',
+    'SELECT ?owner ?v { _:item <urn:e:owner> ?owner . _:item <urn:e:value> ?v }',
+    'SELECT * { _:item <urn:e:kind> ?kind . _:item <urn:e:value> ?v FILTER(?v>10) }',
+    'SELECT ?owner { _:item <urn:e:kind> ?kind FILTER(?kind = <urn:e:Asset>) _:item <urn:e:owner> ?owner }',
+    'SELECT ?left ?right { _:x <urn:e:value> ?left OPTIONAL { _:y <urn:e:value> ?right } }',
 ]
 
 def normalize(document):

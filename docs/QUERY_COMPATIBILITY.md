@@ -23,7 +23,7 @@ Zero-argument BNODE allocates a fresh blank node. BNODE with a string reuses the
 | Status | Work |
 | --- | --- |
 | Partially implemented | Extend regex flags and XPath pattern semantics, datatype conversions and numeric promotion. Close grammar, scope and evaluation differences identified by standard test manifests. |
-| Pending implementation | Explicit blank-node labels in query patterns, and query-side SERVICE including variable endpoints and SERVICE SILENT. |
+| Pending implementation | Query-side SERVICE including variable endpoints and SERVICE SILENT. |
 | Pending verification | Cover the remaining applicable positive and negative syntax and evaluation manifests, including the federation tests relevant to SERVICE. Document implementation-defined semantics. |
 
 The current milestone delivers the three additions above and retains existing RDF query, snapshot and result-difference APIs. Full conformance remains a project target and requires the remaining implementation and verification.
@@ -44,3 +44,7 @@ so its implementation is linked. This uses the registry version of MoonTTL
 without a source patch. The package disables its local unused-import warning
 for this link-only dependency. CI builds and tests the four existing backends
 with the pinned compiler/core pair.
+
+## Query blank-node labels in current source
+
+Labeled blank nodes in query patterns now bind existentially through hidden variables. They match IRIs and blank nodes, share a variable within one basic graph pattern, and are excluded from SELECT * output. Labels reused across basic graph patterns are rejected during preparation. Tests cover FILTER, OPTIONAL, UNION, GRAPH, BIND, VALUES, EXISTS, subqueries, collections and template isolation. Four backends each pass 103 tests, and the independent RDFLib comparison now passes 19 cases alongside the selected 236 W3C evaluations.
