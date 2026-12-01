@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — 2026-12-01
+
+- Pin compiler and Core to 1.0.0-rc1+3c0520448 on Linux and Windows.
+- 迁移大整数解析 API，保留数据清单的 8 层 JSON 限制。Native 另有 1 项 CLI 深度回归。19 项 RDFLib 与固定清单 236 项 W3C 求值全部通过。
+
 ## Unreleased - 2026-11-16
 
 - SPARQL 执行级时钟 NOW()

@@ -42,7 +42,8 @@ fn manifest_query(
   query : String,
   limits : @q.Limits,
 ) -> (@q.PreparedQuery, @q.Dataset) raise {
-  guard @json.parse(source[:], reject_duplicate_keys=true, max_nesting_depth=8)
+  check_manifest_depth(source)
+  guard @json.parse(source[:], reject_duplicate_keys=true)
     is Json::Object(fields) else {
     raise Failure("dataset manifest must be a JSON object")
   }
@@ -62,6 +63,35 @@ fn manifest_query(
     named + catalog
   }
   (query, @q.Dataset::from_documents(default_graph, documents, limits~))
+}
+
+///|
+// Reject oversized nesting before allocating JSON, including on Core versions
+// where the parser no longer exposes a configurable depth argument.
+fn check_manifest_depth(source : String) -> Unit raise {
+  let mut depth = 0
+  let mut quoted = false
+  let mut escaped = false
+  for c in source {
+    if quoted {
+      if escaped {
+        escaped = false
+      } else if c == '\\' {
+        escaped = true
+      } else if c == '"' {
+        quoted = false
+      }
+    } else if c == '"' {
+      quoted = true
+    } else if c == '[' || c == '{' {
+      depth += 1
+      if depth > 8 {
+        raise Failure("dataset manifest exceeds JSON nesting limit 8")
+      }
+    } else if c == ']' || c == '}' {
+      depth -= 1
+    }
+  }
 }
 
 ///|

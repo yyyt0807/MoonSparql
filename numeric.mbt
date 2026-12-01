@@ -79,7 +79,9 @@ fn numeric(term : Term, digits : Int32) -> Numeric raise QueryError {
   if count == 0 {
     raise Evaluation("numeric literal has no digits")
   }
-  let coefficient = @bigint.BigInt::from_string(out.to_string())
+  let coefficient = @str.parse_bigint(out.to_string()[:]) catch {
+    _ => raise Evaluation("invalid exact numeric literal")
+  }
   Exact(if negative { -coefficient } else { coefficient }, scale, decimal)
 }
 

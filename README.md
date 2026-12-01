@@ -16,7 +16,7 @@ moon add yyyt0807/moonsparql@0.3.0
 
 ## Run
 
-Build from source with the MoonBit compiler/core pair `0.10.20+65efd5b93`
+Build from source with the MoonBit compiler/core pair `1.0.0-rc1+3c0520448`
 and a C compiler for the Native CLI. On Windows, install MSVC Build Tools.
 See [MoonTTL linker compatibility](docs/QUERY_COMPATIBILITY.md#moonttl-linker-compatibility).
 
@@ -32,7 +32,7 @@ moon run examples/scale --target native --release
 moon run cmd/main --target native -- examples/data/catalog.ttl examples/data/catalog.rq json
 ```
 
-CI pins the official compiler/core pair `0.10.20+65efd5b93` on
+CI pins the official compiler/core pair `1.0.0-rc1+3c0520448` on
 Ubuntu and Windows. For independent common-profile verification after building
 the Native CLI:
 
@@ -167,3 +167,7 @@ Queries may now evaluate `RAND()`, `UUID()`, `STRUUID()`, `BNODE()` and `BNODE(s
 ## 验收复核（2026-11-30）
 
 本次补入查询图模式的空白节点标签，以隐藏变量表达其存在性匹配，同一基本图模式共享标签，跨基本图模式复用返回语法错误。标签参与匹配而不进入 SELECT *，模板标签保留原作用域。四后端各通过 103 项测试，固定 W3C 所选 236 项和 19 项 RDFLib 对照通过。0.3.0 发行基线仍可安装运行，以上增量位于主分支。SERVICE 和其余完整语言验收继续按兼容路线跟踪。
+
+## 工具链复核（2026-12-01）
+
+源码与 CI 固定 compiler/Core 为 1.0.0-rc1+3c0520448，CLI 与运行器为 0.1.20261126。Native、JS、Wasm、Wasm-GC 各通过 103 项测试，严格检查、构建、示例、格式、API 和打包检查通过。迁移大整数解析 API，保留数据清单的 8 层 JSON 限制。Native 另有 1 项 CLI 深度回归。19 项 RDFLib 与固定清单 236 项 W3C 求值全部通过。 当前源码与既有发行版本的差异继续按上面的交付说明跟踪。
